@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { useEffect, useState, type ChangeEvent, type ReactNode } from "react";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
@@ -199,7 +200,7 @@ export default function ApdezLanding() {
       {/* nav */}
       <header className="sticky top-3 z-50 mx-auto mt-3 max-w-6xl px-5">
         <div className="glass pill flex items-center justify-between px-5 py-3" style={{ borderRadius: 999 }}>
-          <a href="#top" className="disp text-xl font-extrabold">apdez<span style={{ color: "var(--c)" }}>.</span></a>
+          <a href="#top" className="disp flex items-center gap-2.5 text-xl font-extrabold" aria-label="Apdez home"><Image src="/az-logo-square.svg" alt="" width={32} height={32} className="h-8 w-8 rounded-lg" priority /><span>apdez<span style={{ color: "var(--c)" }}>.</span></span></a>
           <nav className="hidden gap-7 text-sm md:flex">
             {nav.map(([l, h]) => <a key={l} href={h} className="mute hover:text-white">{l}</a>)}
           </nav>
@@ -219,7 +220,7 @@ export default function ApdezLanding() {
       {/* hero */}
       <Section id="top" className="grid items-center gap-8 pt-6 md:grid-cols-[1.15fr_.85fr] md:pt-10">
         <div>
-          <Badge className="glass pill mb-4 px-4 py-1.5 text-sm font-normal" style={{ borderRadius: 999 }}>
+          <Badge className="glass pill mb-5 h-auto px-6 py-3 text-sm font-normal" style={{ borderRadius: 999 }}>
             <Sparkles className="mr-2 h-4 w-4" style={{ color: "var(--c)" }} /> AI-native custom software
           </Badge>
           <h1 className="grad text-5xl font-extrabold leading-[1.02] md:text-7xl">
@@ -367,7 +368,7 @@ export default function ApdezLanding() {
 
       <footer className="relative z-10 mx-auto max-w-6xl px-5 pb-10 pt-4">
         <div className="mute flex flex-wrap items-center justify-between gap-3 border-t border-white/10 pt-6 text-sm">
-          <span className="disp font-extrabold text-white">apdez<span style={{ color: "var(--c)" }}>.</span></span>
+          <span className="disp flex items-center gap-2 font-extrabold text-white"><Image src="/az-logo-square.svg" alt="" width={24} height={24} className="h-6 w-6 rounded-lg"  /><span>apdez<span style={{ color: "var(--c)" }}>.</span></span></span>
           <span>Custom software development for ambitious teams.</span>
           <span className="flex gap-5">
             <a href="/privacy" className="hover:text-white">Privacy Policy</a>
