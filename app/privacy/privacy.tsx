@@ -1,3 +1,5 @@
+import type { ReactElement, ReactNode } from "react";
+
 /* Apdez Privacy Policy — same dark AI / liquid-glass theme as ApdezLanding.
    Plain elements only (no hooks, no shadcn), so it works as a server or client component.
    Usage (Next.js App Router): app/privacy/page.jsx
@@ -42,7 +44,9 @@ const css = `
 `;
 
 /* table of contents: [id, label, children?] */
-const toc = [
+type TocItem = [string, string, TocItem[]?];
+
+const toc: TocItem[] = [
   ["interpretation-and-definitions", "1. Interpretation and Definitions"],
   ["collecting-and-using-your-personal-information", "2. Collecting and Using Your Personal Information", [
     ["types-of-data-collected", "2.1 Types of Data Collected", [
@@ -75,7 +79,7 @@ const toc = [
   ["contact-us", "8. Contact Us"],
 ];
 
-const Toc = ({ items }) => (
+const Toc = ({ items }: { items: TocItem[] }): ReactElement => (
   <ul>
     {items.map(([id, label, kids]) => (
       <li key={id}>
@@ -86,12 +90,12 @@ const Toc = ({ items }) => (
   </ul>
 );
 
-const Anchor = ({ id }) => <a className="anchor" href={`#${id}`} aria-label="Link to this section">#</a>;
-const H2 = ({ id, children }) => <h2 id={id}>{children}<Anchor id={id} /></h2>;
-const H3 = ({ id, children }) => <h3 id={id}>{children}<Anchor id={id} /></h3>;
-const H4 = ({ id, children }) => <h4 id={id}>{children}<Anchor id={id} /></h4>;
+const Anchor = ({ id }: { id: string }) => <a className="anchor" href={`#${id}`} aria-label="Link to this section">#</a>;
+const H2 = ({ id, children }: { id: string; children: ReactNode }) => <h2 id={id}>{children}<Anchor id={id} /></h2>;
+const H3 = ({ id, children }: { id: string; children: ReactNode }) => <h3 id={id}>{children}<Anchor id={id} /></h3>;
+const H4 = ({ id, children }: { id: string; children: ReactNode }) => <h4 id={id}>{children}<Anchor id={id} /></h4>;
 
-const definitions = [
+const definitions: string[][] = [
   ["Account", "means a unique account created for You to access Our Service or parts of Our Service."],
   ["Affiliate", "means an entity that controls, is controlled by, or is under common control with a party, where “control” means ownership of 50% or more of the shares, equity interest or other securities entitled to vote for election of directors or other managing authority."],
   ["Company", "(referred to as either “the Company”, “We”, “Us” or “Our” in this Privacy Policy) refers to Apdez, India."],
@@ -107,7 +111,7 @@ const definitions = [
   ["User", "means any individual who accesses or uses the Service."],
 ];
 
-const cookies = [
+const cookies: [string, string, string][] = [
   ["Necessary / Essential Cookies", "Session Cookies", "These Cookies are essential to provide You with services available through the Website and to enable You to use some of its features. They help to authenticate users and prevent fraudulent use of user accounts. Without these Cookies, the services that You have asked for cannot be provided, and We only use these Cookies to provide You with those services."],
   ["Cookies Policy / Notice Acceptance Cookies", "Persistent Cookies", "These Cookies identify whether users have accepted the use of cookies on the Website and record the consent choices You have made, so that We can honour those choices on future visits."],
   ["Functionality Cookies", "Persistent Cookies", "These Cookies allow Us to remember choices You make when You use the Website, such as remembering Your Account login details or language preference. The purpose of these Cookies is to provide You with a more personal experience and to avoid You having to re-enter Your preferences every time You use the Website."],
@@ -330,7 +334,7 @@ export default function PrivacyPolicy() {
           <H2 id="contact-us">8. Contact Us</H2>
           <p>If You have any questions about this Privacy Policy, You can contact Us:</p>
           <ul>
-            <li>By email: <a href="mailto:apdezsupport@gmail.com" target="_blank" rel="noopener noreferrer">apdezsupport@gmail.com</a></li>
+            <li>By email: <a href="mailto:ccoder4u@yahoo.co.in" target="_blank" rel="noopener noreferrer">ccoder4u@yahoo.co.in</a></li>
           </ul>
         </article>
       </main>

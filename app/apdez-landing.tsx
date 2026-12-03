@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useState, type ChangeEvent, type ReactNode } from "react";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import { Badge } from "@/components/ui/badge";
@@ -47,7 +47,7 @@ const aiTabs = {
   },
 };
 
-const functions = [
+const functions: [string, string[]][] = [
   ["Business and project management", ["ERP", "Project management software", "Task and workflow automation", "Risk and compliance management", "Document management"]],
   ["Sales, marketing and customer experience", ["Custom CRM systems", "Marketing automation", "Self-service customer portals", "Loyalty and promotions", "Order management"]],
   ["Data and business analytics", ["BI dashboards", "Data warehousing", "Predictive analytics platforms", "Custom reporting tools"]],
@@ -63,7 +63,7 @@ const steps = [
   ["Launch and support", "We deploy, monitor, maintain and keep optimising after go-live."],
 ];
 
-const models = [
+const models: [string, string, string[]][] = [
   ["Hire AI engineers", "Architecture, workflow automation and enterprise intelligence platforms.", ["AI system architecture", "Workflow automation", "Scalable AI platforms"]],
   ["Hire full-stack developers", "Web and mobile apps end to end, from UI to database.", ["Frontend and backend", "API and system integration", "Database architecture"]],
   ["Hire cloud engineers", "Migrate, architect and run secure infrastructure on AWS, Azure and GCP.", ["Cloud migration", "Infrastructure automation", "Cost optimization"]],
@@ -128,10 +128,10 @@ const css = `
 @media (prefers-reduced-motion:reduce){.apz .blob,.apz .caret{animation:none}}
 `;
 
-const Section = ({ id, children, className = "" }) => (
+const Section = ({ id, children, className = "" }: { id?: string; children: ReactNode; className?: string }) => (
   <section id={id} className={`relative z-10 mx-auto max-w-6xl px-5 py-[2.25rem] md:py-[3.15rem] ${className}`}>{children}</section>
 );
-const Head = ({ title, sub }) => (
+const Head = ({ title, sub }: { title: string; sub?: string }) => (
   <div className="mb-7 max-w-2xl">
     <h2 className="text-3xl font-semibold md:text-5xl">{title}</h2>
     {sub && <p className="mute mt-3 text-lg leading-relaxed">{sub}</p>}
@@ -151,7 +151,7 @@ function Console() {
   const [n, setN] = useState(1);
   useEffect(() => {
     const m = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (m) return setN(lines.length);
+    if (m) { setN(lines.length); return; }
     const id = setInterval(() => setN((x) => (x >= lines.length + 3 ? 1 : x + 1)), 1300);
     return () => clearInterval(id);
   }, []);
@@ -171,15 +171,15 @@ function Console() {
 export default function ApdezLanding() {
   const [open, setOpen] = useState(false);
   const [form, setForm] = useState({ name: "", email: "", message: "" });
-  const set = (k) => (e) => setForm((f) => ({ ...f, [k]: e.target.value }));
+  const set = (k: "name" | "email" | "message") => (e: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => setForm((f) => ({ ...f, [k]: e.target.value }));
   const sendMail = () => {
     const subject = `Project discussion${form.name ? ` - ${form.name}` : ""}`;
     const body = `${form.message}\n\nName: ${form.name}\nEmail: ${form.email}`;
     window.location.href = `mailto:apdezsupport@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
   };
   useEffect(() => {
-    const mv = (e) => {
-      const g = e.target.closest?.(".glass");
+    const mv = (e: PointerEvent) => {
+      const g = (e.target as HTMLElement | null)?.closest?.(".glass") as HTMLElement | null;
       if (!g) return;
       const r = g.getBoundingClientRect();
       g.style.setProperty("--mx", `${e.clientX - r.left}px`);
