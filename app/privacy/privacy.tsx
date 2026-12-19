@@ -144,7 +144,7 @@ export default function PrivacyPolicy() {
           <h1 className="grad text-4xl font-extrabold md:text-6xl">Privacy Policy</h1>
           <p className="mute">Last updated: <time dateTime="2026-12-03">3 December 2026</time></p>
           <p>This Privacy Policy describes Our policies and procedures on the collection, use and disclosure of Your information when You use the Service and tells You about Your privacy rights and how the law protects You.</p>
-          <p>We use Your Personal Data to provide and improve the Service. We collect, use, and disclose Your information as described in this Privacy Policy and, where required by applicable law, only where We have a valid legal basis to do so, including Your consent (where consent is required).
+          <p>We use Your Personal Data to provide and improve the Service. We collect, use, and disclose Your information as described in this Privacy Policy and, where required by applicable law, only where We have a valid legal basis to do so, including Your consent (where consent is required).</p>
 
           {/* contents (mobile / inline) */}
           <h2 id="contents">Contents</h2>
